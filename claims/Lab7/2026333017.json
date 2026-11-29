@@ -1,0 +1,29 @@
+{
+  "assignment_id": "Lab7",
+  "course_id": "operating-system",
+  "created_at": "2026-11-29T07:40:35.814016+00:00",
+  "eligibility": "ELIGIBLE",
+  "eligibility_rule_version": "v1",
+  "event_at": "2026-11-29T07:39:29+00:00",
+  "files": [
+    {
+      "blob_sha": "4468c990350e8bafa00948d540c97da74591e2d4",
+      "path": "2026333017秦刚/Lab7/Lab7.md"
+    },
+    {
+      "blob_sha": "24542b9f047d3ae374668316ccc97c1a98dd8a1f",
+      "path": "2026333017秦刚/Lab7/imgs/lab7_counter.png"
+    },
+    {
+      "blob_sha": "ae4a28873da45191cc94f178caa9c79d8aea5759",
+      "path": "2026333017秦刚/Lab7/imgs/lab7_threads.png"
+    }
+  ],
+  "github_login": "2122384220-creator",
+  "head_sha": "d05e8b0abeb86e883461c97f142f2f669999efb6",
+  "pr_number": 384,
+  "schema_version": 1,
+  "source_workflow_run_id": 46239011054,
+  "student_id": "2026333017",
+  "verified_from": "trusted_gitHub_event_and_exact_sha"
+}
