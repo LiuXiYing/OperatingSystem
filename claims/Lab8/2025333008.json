@@ -1,0 +1,29 @@
+{
+  "assignment_id": "Lab8",
+  "course_id": "operating-system",
+  "created_at": "2026-12-06T13:55:15.275450+00:00",
+  "eligibility": "ELIGIBLE",
+  "eligibility_rule_version": "v1",
+  "event_at": "2026-12-06T13:54:13+00:00",
+  "files": [
+    {
+      "blob_sha": "8982de63e79fd97c193acc920f15482457527048",
+      "path": "2025333008邢宸彰/Lab8/Lab8.md"
+    },
+    {
+      "blob_sha": "dbed6d9922c2d32064b4641c8991471300c7943d",
+      "path": "2025333008邢宸彰/Lab8/imgs/lab8_cv.png"
+    },
+    {
+      "blob_sha": "4eba8d75f86672c1431610fe0444b392bcb20f09",
+      "path": "2025333008邢宸彰/Lab8/imgs/lab8_sem.png"
+    }
+  ],
+  "github_login": "Viclance-cz",
+  "head_sha": "08c88cf1aad1bf799f1b6fbfb41084b5fce02353",
+  "pr_number": 439,
+  "schema_version": 1,
+  "source_workflow_run_id": 47657687308,
+  "student_id": "2025333008",
+  "verified_from": "trusted_gitHub_event_and_exact_sha"
+}
