@@ -356,3 +356,33 @@ assignments:
       - "lab8_cv.png 应显示两次 ./join_cv（含退出状态）和两次 ./pc_cv 的命令与完整输出。join_cv 每次应见 parent: begin、child、parent: end 三行；pc_cv 每次应见 6 行 produce、6 行 consume 及末行 main: done (sum = 15, count = 0)。按截图核对记录 A、B。"
       - "lab8_sem.png 应显示 diff -u pc_cv.c pc_sem.c 与两次 ./pc_sem 的命令与完整输出。pc_sem 每次应见 6 行 produce、6 行 consume 及末行 main: done (sum = 15, count = 0)，与记录 D 一致。"
       - 截图须为本人环境的电脑截图，命令及对应文字清晰可读，允许分段拼图。缺失时指出具体程序、轮次或输出行。
+  Lab9:
+    enabled: true
+    deadline: "2026-12-15T00:00:00+08:00"
+    grading:
+      mode: tiered
+      max_points: "10.00"
+    report_template: homework/Lab9/Lab9.md
+    required_files:
+      - Lab9.md
+      - imgs/lab9_deadlock.png
+      - imgs/lab9_ordered.png
+    template_metrics:
+      enabled: true
+      report_file: Lab9.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab9_deadlock.png
+      - imgs/lab9_ordered.png
+    review_points:
+      - 审核记录 A 至 D、步骤 6 的三道分析题，以及步骤 7 的两张截图。报告保留模板和图片引用，选读仅供讨论。源码、头文件、编译记录及手算过程截图均无须补交。
+      - "记录 A 与分析题 1：有运行前预测、timeout 3s ./deadlock 的实测日志（T1 获取 L1 等 L2、T2 获取 L2 等 L1，未出现 acquired both 和 main: done）及退出状态 124；循环等待关系表正确写出 T1 持 L1 等 L2（等待 T2）、T2 持 L2 等 L1（等待 T1）；四个必要条件均结合本例给出具体证据（互斥、占有并等待、不可抢占、循环等待）。分析题 1 说明双方在拿到第二把锁前无法到达解锁语句、退出码 124 表示超时终止而 0 表示正常完成，并给出至少一个超时但并非死锁的正常场景（如长计算、sleep 或等待外部输入）。"
+      - "记录 B：有运行前预测（两线程均先 L1 后 L2、出现 main: done、退出状态 0），并记录两次 timeout 5s ./lock_order 的实测结果（均按 L1→L2 获取、acquired both 出现 2 行、出现 main: done、退出状态 0）。两次运行先拿到 L1 的线程可以相同或不同。"
+      - "记录 C：正确计算 Need：P0=(2,2)、P1=(1,1)、P2=(3,1)；从 Work=(1,1) 出发唯一安全序列为 P1→P0→P2（轮次 1 选 P1 后 Work=(2,2)，轮次 2 选 P0 后 Work=(3,2)，轮次 3 选 P2 后 Work=(4,3)），判定当前安全且说明安全序列是存在性证明而非实际 CPU 调度顺序。对照请求 P2 申请 (1,0)：满足 Request<=Need(3,1) 且 Request<=Available(1,1)，试分配后 Available'=(0,1)、P2 的 Allocation'=(2,1)、Need'=(2,1)，此时没有任何进程满足 Need<=Work'（需逐维比较，不可按总量比较），避免算法应撤回试分配（拒绝/推迟分配）。"
+      - "记录 D 与分析题 2：正确写出 T1 传入 (&L1, &L2)、T2 传入 (&L2, &L1) 及按地址从高到低优先加锁规则；两次运行记录实际打印的 &L1、&L2 十六进制地址，正确判断地址较大的锁，并验证 T1 与 T2 均优先获取该锁、出现 main: done 且退出状态为 0。分析题 2 结合 diff -u deadlock.c lock_order.c 说明统一锁序破坏了循环等待条件（严格单调顺序无法成环），解释 lock_addr.c 按指针地址比较统一加锁顺序的原理，并指出若 m1==m2 传同一把非递归互斥锁会导致同一线程重复加锁而自死锁。"
+      - "分析题 3：结合记录 C 说明 P2 申请 (1,0) 虽不超过当前空闲资源 Available，但分配后剩余 (0,1) 无法保证后续最坏情况下所有进程都能顺利完成（找不到安全序列），因此避免算法撤回试分配；明确区分不安全状态（存在走向死锁的风险，尚未死锁）与已经死锁（当前已陷入循环等待无法推进）。"
+    vision_review_points:
+      - "lab9_deadlock.png 应显示 timeout 3s ./deadlock（含 echo $? 输出 124）以及 diff -u deadlock.c lock_order.c 的命令与完整输出。deadlock 输出应见 main: begin 及 T1、T2 各自持第一把锁等待另一把锁的日志，无 acquired both 与 main: done，与记录 A 一致。"
+      - "lab9_ordered.png 应显示两次 timeout 5s ./lock_order（含 echo $? 输出 0）与两次 timeout 5s ./lock_addr（含 echo $? 输出 0）的命令与完整输出。lock_order 每次应见 T1、T2 均按 L1→L2 获取两把锁及 main: done；lock_addr 每次应见 &L1 与 &L2 地址、T1 与 T2 均先获取地址较大的锁及 main: done，与记录 B、D 一致。"
+      - 截图须为本人环境的电脑截图，命令及对应文字清晰可读，允许分段拼图。缺失时指出具体程序、轮次或输出行。
