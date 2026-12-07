@@ -2,23 +2,23 @@
   "assignments": {
     "Lab1": {
       "deadline": "2026-10-12T21:59:59+08:00",
-      "finalized": 34,
-      "mode": "legacy",
-      "receipts": 34,
-      "scored": 0
-    },
-    "Lab2": {
-      "deadline": "2026-10-19T23:59:59+08:00",
       "finalized": 35,
       "mode": "legacy",
       "receipts": 35,
       "scored": 0
     },
-    "Lab3": {
-      "deadline": "2026-10-26T23:59:59+08:00",
+    "Lab2": {
+      "deadline": "2026-10-19T23:59:59+08:00",
       "finalized": 37,
       "mode": "legacy",
       "receipts": 37,
+      "scored": 0
+    },
+    "Lab3": {
+      "deadline": "2026-10-26T23:59:59+08:00",
+      "finalized": 38,
+      "mode": "legacy",
+      "receipts": 38,
       "scored": 0
     },
     "Lab4": {
@@ -37,28 +37,28 @@
     },
     "Lab6": {
       "deadline": "2026-11-16T23:59:59+08:00",
-      "finalized": 34,
+      "finalized": 36,
       "mode": "legacy",
-      "receipts": 34,
+      "receipts": 36,
       "scored": 0
     },
     "Lab7": {
       "deadline": "2026-12-01T00:00:00+08:00",
-      "finalized": 33,
+      "finalized": 34,
       "mode": "tiered",
-      "receipts": 33,
-      "scored": 33
+      "receipts": 34,
+      "scored": 34
     },
     "Lab8": {
       "deadline": "2026-12-08T00:00:00+08:00",
-      "finalized": 13,
+      "finalized": 28,
       "mode": "tiered",
-      "receipts": 13,
-      "scored": 13
+      "receipts": 28,
+      "scored": 28
     }
   },
   "course_id": "operating-system",
   "errors": 0,
-  "generated_at": "2026-12-06T01:42:59.612663+00:00",
+  "generated_at": "2026-12-07T01:53:30.958294+00:00",
   "schema_version": 1
 }
