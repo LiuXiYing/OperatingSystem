@@ -23,9 +23,9 @@
     },
     "Lab4": {
       "deadline": "2026-11-02T23:59:59+08:00",
-      "finalized": 34,
+      "finalized": 35,
       "mode": "legacy",
-      "receipts": 34,
+      "receipts": 35,
       "scored": 0
     },
     "Lab5": {
@@ -37,35 +37,35 @@
     },
     "Lab6": {
       "deadline": "2026-11-16T23:59:59+08:00",
-      "finalized": 36,
+      "finalized": 37,
       "mode": "legacy",
-      "receipts": 36,
+      "receipts": 37,
       "scored": 0
     },
     "Lab7": {
       "deadline": "2026-12-01T00:00:00+08:00",
-      "finalized": 34,
+      "finalized": 35,
       "mode": "tiered",
-      "receipts": 34,
-      "scored": 34
+      "receipts": 35,
+      "scored": 35
     },
     "Lab8": {
       "deadline": "2026-12-08T00:00:00+08:00",
-      "finalized": 31,
+      "finalized": 32,
       "mode": "tiered",
-      "receipts": 31,
-      "scored": 31
+      "receipts": 32,
+      "scored": 32
     },
     "Lab9": {
       "deadline": "2026-12-15T00:00:00+08:00",
-      "finalized": 8,
+      "finalized": 11,
       "mode": "tiered",
-      "receipts": 8,
-      "scored": 8
+      "receipts": 11,
+      "scored": 11
     }
   },
   "course_id": "operating-system",
   "errors": 0,
-  "generated_at": "2026-12-09T04:48:09.639201+00:00",
+  "generated_at": "2026-12-10T08:51:12.257920+00:00",
   "schema_version": 1
 }
