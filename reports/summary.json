@@ -58,14 +58,14 @@
     },
     "Lab9": {
       "deadline": "2026-12-15T00:00:00+08:00",
-      "finalized": 12,
+      "finalized": 13,
       "mode": "tiered",
-      "receipts": 12,
-      "scored": 12
+      "receipts": 13,
+      "scored": 13
     }
   },
   "course_id": "operating-system",
   "errors": 0,
-  "generated_at": "2026-12-11T10:14:21.849438+00:00",
+  "generated_at": "2026-12-12T10:32:13.884620+00:00",
   "schema_version": 1
 }
