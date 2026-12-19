@@ -9,10 +9,10 @@
     },
     "Lab10": {
       "deadline": "2026-12-22T00:00:00+08:00",
-      "finalized": 18,
+      "finalized": 20,
       "mode": "tiered",
-      "receipts": 18,
-      "scored": 18
+      "receipts": 20,
+      "scored": 20
     },
     "Lab2": {
       "deadline": "2026-10-19T23:59:59+08:00",
@@ -73,6 +73,6 @@
   },
   "course_id": "operating-system",
   "errors": 0,
-  "generated_at": "2026-12-18T23:44:29.572903+00:00",
+  "generated_at": "2026-12-19T23:01:34.291873+00:00",
   "schema_version": 1
 }
