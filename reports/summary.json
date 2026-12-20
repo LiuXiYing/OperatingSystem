@@ -9,10 +9,17 @@
     },
     "Lab10": {
       "deadline": "2026-12-22T00:00:00+08:00",
-      "finalized": 20,
+      "finalized": 23,
       "mode": "tiered",
-      "receipts": 20,
-      "scored": 20
+      "receipts": 23,
+      "scored": 23
+    },
+    "Lab11": {
+      "deadline": "2026-12-29T00:00:00+08:00",
+      "finalized": 0,
+      "mode": "tiered",
+      "receipts": 0,
+      "scored": 0
     },
     "Lab2": {
       "deadline": "2026-10-19T23:59:59+08:00",
@@ -73,6 +80,6 @@
   },
   "course_id": "operating-system",
   "errors": 0,
-  "generated_at": "2026-12-19T23:01:34.291873+00:00",
+  "generated_at": "2026-12-20T23:31:37.474871+00:00",
   "schema_version": 1
 }
