@@ -202,14 +202,14 @@ stat bar
 
 | 观察项目 | 本人实测结果 |
 | :--- | :--- |
-| `renameat2(AT_FDCWD, "foo", AT_FDCWD, "bar", RENAME_NOREPLACE) = 0` |
-| 8,2 |
-| 1090619 |
-| 6 |
-| 8 |
-| 4096 |
-| 1 |
-| 600 |
+| `mv foo bar` 执行成功的重命名调用及返回值 | `renameat2(AT_FDCWD, "foo", AT_FDCWD, "bar", RENAME_NOREPLACE) = 0` |
+| `bar` 所属设备号（`Device`） | 8,2 |
+| `bar` 的 inode 号（`Inode`） | 1090619 |
+| `bar` 的逻辑大小（`Size`，字节） | 6 |
+| `bar` 实际分配块数（`Blocks`，单位 512 字节） | 8 |
+| `bar` 所在文件系统块大小（`IO Block`，字节） | 4096 |
+| `bar` 的硬链接数（`Links`） | 1 |
+| `bar` 的八进制权限（`Access`） | 600 |
 
 #### B2　使用 `atomic_rename.c` 原子替换文件
 
@@ -265,8 +265,8 @@ strace -e trace=unlink,unlinkat rm bar foo.txt
 
 | 观察项目 | 本人实测结果 |
 | :--- | :--- |
-| `unlinkat(AT_FDCWD, "bar", 0) = 0` |
-| `unlinkat(AT_FDCWD, "foo.txt", 0) = 0` |
+| 删除 `bar` 的系统调用及返回值 | `unlinkat(AT_FDCWD, "bar", 0) = 0` |
+| 删除 `foo.txt` 的系统调用及返回值 | `unlinkat(AT_FDCWD, "foo.txt", 0) = 0` |
 
 **截图 1（步骤 2–3）**　将步骤 2（两条 `grep -A 12`、`./fsync_write` 及退出状态）与步骤 3（`mv` 追踪、`stat bar` 输出、第二次运行 `./atomic_rename` 前后的 `stat -c` 对照、`rm` 追踪）的终端输出合并保存为 `imgs/lab10_file_rename.png`。
 
@@ -297,10 +297,10 @@ ls -ali dir_demo
 
 | 观察项目 | 本人实测结果 |
 | :--- | :--- |
-| `mkdir("dir_demo", 0777) = 0` |
-| inode 1049160，硬链接数 2 |
-| `1049160 .`（inode 号 1049160，名称 `.`） |
-| `1090627 ..`（inode 号 1090627，名称 `..`） |
+| 创建 `dir_demo` 的系统调用及返回值 | `mkdir("dir_demo", 0777) = 0` |
+| `ls -ali` 中 `.` 的 inode 号与硬链接数 | inode 1049160，硬链接数 2 |
+| `./read_dir` 输出的 `.` 目录项（inode 号、名称） | `1049160 .`（inode 号 1049160，名称 `.`） |
+| `./read_dir` 输出的 `..` 目录项（inode 号、名称） | `1090627 ..`（inode 号 1090627，名称 `..`） |
 
 在 `ls -ali` 的输出中，第一列为 inode 号，权限字段后的数字为硬链接数。按目录项名称核对 `./read_dir` 与 `ls` 输出的 inode 号。
 
@@ -321,9 +321,9 @@ echo $?
 
 | 观察项目 | 本人实测结果 |
 | :--- | :--- |
-| inode 1090614，名称 `hello.txt` |
-| `rmdir: 删除 'dir_demo' 失败: 目录非空` |
-| 1 |
+| 第二次遍历时新增的目录项（inode 号、名称） | inode 1090614，名称 `hello.txt` |
+| `rmdir dir_demo` 的错误信息 | `rmdir: 删除 'dir_demo' 失败: 目录非空` |
+| `rmdir dir_demo` 的退出状态（`$?`） | 1 |
 
 **操作。** 删除 `hello.txt`，再次执行 `rmdir` 并比较两次退出状态。
 
@@ -337,7 +337,7 @@ echo $?
 
 | 观察项目 | 本人实测结果 |
 | :--- | :--- |
-| 0 |
+| 清空后 `rmdir dir_demo` 的退出状态（`$?`） | 0 |
 
 ### 步骤 5：比较硬链接与符号链接，查看文件系统挂载信息
 
@@ -451,9 +451,9 @@ ls -al file2
 
 | 观察项目 | 本人实测结果 |
 | :--- | :--- |
-| `cat: file2: 没有那个文件或目录` |
-| 1 |
-| 是，仍列出 `file2 -> file` |
+| `cat file2` 的错误信息 | `cat: file2: 没有那个文件或目录` |
+| `cat file2` 的退出状态（`$?`） | 1 |
+| `ls -al file2` 是否仍列出符号链接 `file2` | 是，仍列出 `file2 -> file` |
 
 比较本次读取结果与记录 D1（2）中删除 `file` 后的读取结果。
 
